@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8ff">
+  <meta name="description" content="Interaktywne archiwum historii społeczności Gamepedia.">
+  <title>Gamepedia — atlas wspomnień</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#start" aria-label="Gamepedia — początek strony">
+      <span class="brand__mark"><img src="assets/moth.webp" alt=""></span>
+      <span class="brand__name">GAMEPEDIA</span>
+      <span class="brand__edition">ARCHIWUM / 01</span>
+    </a>
+    <nav class="main-nav" aria-label="Nawigacja główna">
+      <a href="#rozdzialy">Etapy</a>
+      <a href="#wspomnienia">Wspomnienia</a>
+    </nav>
+    <button class="nav-random" id="randomTop" type="button"><span aria-hidden="true">✳</span> Losuj moment</button>
+  </header>
+
+  <main id="start">
+    <section class="hero page-width">
+      <div class="hero__copy">
+        <div class="eyebrow"><span class="eyebrow__dot"></span> KRONIKA SPOŁECZNOŚCI <span class="eyebrow__divider">/</span> 2025—2026</div>
+        <h1>To wszystko<br>się <span>wydarzyło.</span></h1>
+        <p class="hero__intro">Małe początki, wielkie zmiany i momenty, które zapisały się w historii Gamepedii. Rozejrzyj się po archiwum.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#wspomnienia">Odkrywaj archiwum <span aria-hidden="true">↘</span></a>
+          <button class="button button--quiet" id="randomHero" type="button"><span aria-hidden="true">✳</span> Zaskocz mnie</button>
+        </div>
+      </div>
+
+      <div class="hero__stage" aria-label="Logo Gamepedii w animowanej kompozycji">
+        <div class="stage-glow"></div>
+        <div class="stage-ring stage-ring--outer"></div>
+        <div class="stage-ring stage-ring--inner"></div>
+        <span class="stage-orbit stage-orbit--one"></span>
+        <span class="stage-orbit stage-orbit--two"></span>
+        <div class="stage-moth"><img src="assets/moth.webp" alt="Ćma — symbol Gamepedii"></div>
+        <span class="stage-note stage-note--top">EST. 2025</span>
+        <span class="stage-note stage-note--bottom">MEMORY ARCHIVE</span>
+        <span class="stage-spark stage-spark--one">✦</span>
+        <span class="stage-spark stage-spark--two">✧</span>
+        <span class="stage-spark stage-spark--three">·</span>
+      </div>
+
+      <div class="hero__facts" id="heroFacts">
+        <div class="fact"><span class="fact__number" data-count="14">0</span><span class="fact__label">zapisanych momentów</span></div>
+        <div class="fact"><span class="fact__number" data-count="2">0</span><span class="fact__label">rozdziały serwerowe</span></div>
+        <div class="fact fact--wide"><span class="fact__number fact__number--text">2025 <i>—</i> 2026</span><span class="fact__label">dwa lata wspólnej historii</span></div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span></span> PRZEWIŃ, ŻEBY ODKRYWAĆ</div>
+    </section>
+
+    <section class="chapter-section page-width" id="rozdzialy">
+      <div class="section-heading reveal">
+        <div><div class="section-index">01 <span>—</span> DŁUŻSZE HISTORIE</div><h2>Rozdziały, które<br><em>trwały dłużej.</em></h2></div>
+        <p>Nie każde wydarzenie mieści się w jednym dniu. Te dwa etapy miały swój początek, wspólny czas i zakończenie.</p>
+      </div>
+      <div class="eras" id="eras"></div>
+    </section>
+
+    <section class="archive-section page-width" id="wspomnienia">
+      <div class="section-heading section-heading--archive reveal">
+        <div><div class="section-index">02 <span>—</span> ZAPISANE MOMENTY</div><h2>Atlas <em>wspomnień.</em></h2></div>
+        <p>Wybierz kartę, żeby otworzyć wspomnienie. Możesz filtrować, szukać i przeglądać historię po swojemu.</p>
+      </div>
+
+      <div class="archive-console reveal">
+        <div class="console-topline"><span class="console-dot"></span><span>PRZEGLĄDARKA ARCHIWUM</span><span class="console-count" id="resultCount">14 MOMENTÓW</span></div>
+        <div class="console-controls">
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Znajdź coś w historii…" autocomplete="off" aria-label="Szukaj wydarzeń"><kbd>/</kbd></label>
+          <div class="filter-wrap" id="filters" aria-label="Filtruj kategorię"></div>
+          <label class="sort-wrap"><span>KOLEJNOŚĆ</span><select id="sortSelect" aria-label="Kolejność wydarzeń"><option value="desc">Najnowsze</option><option value="asc">Najstarsze</option></select></label>
+        </div>
+      </div>
+
+      <div class="archive-board" id="archiveBoard" aria-live="polite"></div>
+      <div class="archive-end reveal"><span class="end-flower">✳</span><p>To dopiero początek archiwum.</p><span>KOLEJNE WSPOMNIENIA MOGĄ POJAWIĆ SIĘ PONIŻEJ</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a href="#start" class="footer-brand"><img src="assets/moth.webp" alt=""> GAMEPEDIA</a><span>ARCHIWUM SPOŁECZNOŚCI · 2025—2026</span><a class="back-top" href="#start">NA GÓRĘ ↑</a></footer>
+
+  <div class="modal" id="memoryModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <section class="memory-window" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+      <div class="memory-window__top"><span><i></i> ODNALEZIONE W ARCHIWUM</span><button class="modal-close" id="modalClose" type="button" aria-label="Zamknij okno">×</button></div>
+      <div class="memory-window__body">
+        <div class="memory-stamp" id="modalStamp">MOMENT 01</div>
+        <div class="memory-date" id="modalDate"></div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <div class="memory-window__bottom"><span class="memory-category" id="modalCategory"></span><div class="modal-stepper"><button id="prevMemory" type="button" aria-label="Poprzednie wydarzenie">←</button><button id="nextMemory" type="button" aria-label="Następne wydarzenie">→</button></div></div>
+      </div>
+      <div class="memory-window__shine" aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span>✳</span><span id="toastText">Wspomnienie odnalezione</span></div>
+</body>
+</html>
