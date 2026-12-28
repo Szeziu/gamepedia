@@ -1,0 +1,2 @@
+# gamepedia
+Gamepedia - kronika
